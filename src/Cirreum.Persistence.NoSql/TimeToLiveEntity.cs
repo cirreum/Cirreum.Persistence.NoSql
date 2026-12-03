@@ -1,4 +1,4 @@
-﻿namespace Cirreum.Persistence;
+namespace Cirreum.Persistence;
 
 using System.Text.Json.Serialization;
 
@@ -12,13 +12,10 @@ public abstract record TimeToLiveEntity : BaseEntity, ITimeToLiveEntity {
 	[JsonIgnore]
 	public TimeSpan? TimeToLive {
 		get => this._timeToLive.HasValue ? TimeSpan.FromSeconds(this._timeToLive.Value) : null;
-		set {
-			if (value is not null) {
-				this._timeToLive = (int)value.Value.TotalSeconds;
-			}
-		}
+		set => this._timeToLive = TimeToLiveSeconds.From(value);
 	}
 
+	[JsonInclude]
 	[JsonPropertyName("ttl")]
 	private int? _timeToLive;
 

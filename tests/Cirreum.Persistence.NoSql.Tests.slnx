@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path="../src/Directory.Build.props" />
+    <Project Path="../src/Cirreum.Persistence.NoSql/Cirreum.Persistence.NoSql.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="Directory.Build.props" />
+    <Project Path="Cirreum.Persistence.NoSql.Tests/Cirreum.Persistence.NoSql.Tests.csproj" />
+  </Folder>
+</Solution>
