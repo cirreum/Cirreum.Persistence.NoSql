@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - `DefaultTimeToLiveAttribute` declares the default time-to-live of an entity's container,
