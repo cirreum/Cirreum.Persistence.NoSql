@@ -33,3 +33,15 @@ upgrade, a coordinated multi-repo rollout).
   filed only at the top surfaces after every rung it depends on has already shipped.
 
 ## Queued
+
+### Say on `ModifiedOn` and `TimeToLive` that they are not stored
+
+**SemVer:** Patch
+**Trigger:** The next release of this package.
+**Noted:** 2026-12-14
+
+`Entity.ModifiedOn` and `Entity.TimeToLive` are computed from the stored `_ts` and `ttl`
+values and are marked `[JsonIgnore]`, so a query cannot refer to them. Their XML
+documentation does not say so, and `CreatedOn` beside them is stored and queryable. State on
+each that it is not stored, and on `ModifiedOn` that a query uses `ModifiedOnRaw`. The same
+applies to the `IAuditableEntity` members.
