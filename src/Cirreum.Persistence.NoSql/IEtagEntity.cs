@@ -6,9 +6,9 @@
 public interface IEtagEntity : IEntity {
 
 	/// <summary>
-	/// Etag for the entity which was set by the persistence provider
-	/// when initially created, or the last time it was modified.
+	/// Gets or sets the etag of the entity. The persistence provider sets it when the entity is
+	/// read, created or modified.
 	/// </summary>
-	string Etag { get; }
+	string Etag { get; set; }
 
 }

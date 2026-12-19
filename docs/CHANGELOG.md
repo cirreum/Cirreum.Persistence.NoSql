@@ -12,6 +12,19 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. Applications on .NET 8, 9 and 10 stay on 1.x. See
+  [MIGRATION-v2.md](MIGRATION-v2.md).
+- `IEtagEntity.Etag` has a setter, and `Entity.Etag` and `EtagEntity.Etag` are `get; set;` instead
+  of `get; init;`. A provider can store the new etag on the entity it returns from a write.
+- `QueryAsync(parameterizedQuery, parameters)` takes `object?` values instead of strings, so a
+  query can compare numbers, booleans and dates.
+
+### Changed
+
+- `Cirreum.Result` is on 3.0.0.
+
 ## [1.1.1] - 2026-12-19
 
 ### Fixed

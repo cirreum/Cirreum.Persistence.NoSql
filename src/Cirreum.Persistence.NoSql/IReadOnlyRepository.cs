@@ -174,12 +174,12 @@ public interface IReadOnlyRepository<TEntity> where TEntity : IEntity {
 	/// Gets a collection of <typeparamref name="TEntity"/> items by executing a parameterized query.
 	/// </summary>
 	/// <param name="parameterizedQuery">The query template with placeholders for parameters.</param>
-	/// <param name="parameters">A collection of key/value pairs representing query parameters.</param>
+	/// <param name="parameters">The query parameters by name, for example <c>@since</c>. A value can be any type that the provider can serialize.</param>
 	/// <param name="cancellationToken">The cancellation token for asynchronous operations.</param>
 	/// <returns>A collection of <typeparamref name="TEntity"/> instances returned by the query.</returns>
 	ValueTask<IReadOnlyList<TEntity>> QueryAsync(
 		string parameterizedQuery,
-		IEnumerable<KeyValuePair<string, string>> parameters,
+		IEnumerable<KeyValuePair<string, object?>> parameters,
 		CancellationToken cancellationToken = default);
 
 	#endregion

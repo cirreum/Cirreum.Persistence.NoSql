@@ -4,7 +4,7 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Cirreum.Persistence.NoSql.svg?style=flat-square)](https://www.nuget.org/packages/Cirreum.Persistence.NoSql/)
 [![GitHub Release](https://img.shields.io/github/v/release/cirreum/Cirreum.Persistence.NoSql?style=flat-square)](https://github.com/cirreum/Cirreum.Persistence.NoSql/releases)
 
-A comprehensive .NET persistence NoSql based abstraction library that provides type-safe, feature-rich repository patterns for data access operations without external dependencies. This library offers a clean separation between your domain logic and persistence concerns through well-defined interfaces and base implementations
+A comprehensive .NET 11 persistence NoSql based abstraction library that provides type-safe, feature-rich repository patterns for data access operations without external dependencies. This library offers a clean separation between your domain logic and persistence concerns through well-defined interfaces and base implementations
 
 ## Overview
 
@@ -45,7 +45,7 @@ The Cirreum Persistence Library contains abstractions and contracts for implemen
 ```csharp
 public abstract record BaseEntity : IEntity
 {
-	public string Id { get; set; } = Guid.NewGuid().ToString();
+	public string Id { get; set; } = Guid.CreateVersion7().ToString();
 	public string EntityType { get; init; }
 	string IEntity.PartitionKey => GetPartitionKeyValue();
 }
@@ -56,7 +56,7 @@ public abstract record BaseEntity : IEntity
 ```csharp
 public abstract record Entity : BaseEntity, IEtagEntity, ITimeToLiveEntity, IAuditableEntity
 {
-	public string Etag { get; init; }
+	public string Etag { get; set; }
 	public TimeSpan? TimeToLive { get; set; }
 	public DateTimeOffset? CreatedOn { get; set; }
 	public string? CreatedBy { get; set; }
@@ -87,6 +87,11 @@ public abstract record SoftDeleteEntity : Entity, IRestorableEntity
 ```csharp
 // Expression-based queries
 var results = await repository.QueryAsync(x => x.Name.Contains("test"));
+
+// Parameterized query; a parameter can be any type
+var recent = await repository.QueryAsync(
+	"SELECT * FROM c WHERE c._ts > @since",
+	new Dictionary<string, object?> { ["@since"] = since.ToUnixTimeSeconds() });
 
 // Cursor-based pagination (recommended for large datasets)
 CursorResult<MyEntity> cursorPage = await repository.PageCursorAsync(
@@ -132,7 +137,7 @@ await repository.UpdatePartialAsync(entityId, builder => builder
 
 ```csharp
 // Soft delete
-await repository.DeleteAsync(entityId, softDelete: true);
+await repository.DeleteAsync(entityId, cancellationToken);
 
 // Restore with tracking
 var (wasRestored, entity) = await repository.RestoreAsync(entityId);
@@ -147,7 +152,7 @@ var results = await repository.RestoreAsBatchAsync(entities);
 // All entities must share the same partition
 await repository.CreateAsBatchAsync(entities);
 await repository.UpdateAsBatchAsync(entities);
-await repository.DeleteAsBatchAsync(entities, softDelete: true);
+await repository.DeleteAsBatchAsync(entities, cancellationToken);
 ```
 
 ### 5. Advanced Query Options

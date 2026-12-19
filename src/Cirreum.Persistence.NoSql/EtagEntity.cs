@@ -25,6 +25,6 @@ public abstract record EtagEntity : BaseEntity, IEtagEntity {
 
 	/// <inheritdoc/>
 	[JsonPropertyName("_etag")]
-	public string Etag { get; init; } = string.Empty;
+	public string Etag { get; set; } = string.Empty;
 
 }

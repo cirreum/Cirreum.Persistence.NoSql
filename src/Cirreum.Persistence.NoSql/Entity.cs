@@ -26,7 +26,7 @@ public abstract record Entity : BaseEntity, IEtagEntity, ITimeToLiveEntity, IAud
 
 	/// <inheritdoc/>
 	[JsonPropertyName("_etag")]
-	public string Etag { get; init; } = "";
+	public string Etag { get; set; } = "";
 
 
 	/// <inheritdoc/>

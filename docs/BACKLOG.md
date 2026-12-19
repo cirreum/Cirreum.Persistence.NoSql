@@ -34,21 +34,4 @@ upgrade, a coordinated multi-repo rollout).
 
 ## Queued
 
-### Make `Etag` settable
-
-**SemVer:** Major
-**Trigger:** 2.0.0, on the `development/dotnet11` branch.
-**Noted:** 2026-12-19
-
-`IEtagEntity.Etag` has only a getter, and the entity records declare it `init`. A provider that
-does not read the document back after a write has no supported way to store the new etag on the
-entity it returns. Declare it `get; set;` on the interface and on the records.
-
-### Accept query parameters of any type
-
-**SemVer:** Major
-**Trigger:** 2.0.0, on the `development/dotnet11` branch.
-**Noted:** 2026-12-19
-
-`QueryAsync(parameterizedQuery, parameters)` takes string values only, so a query cannot compare
-a number or a boolean, for example `ModifiedOnRaw`. Change the values to `object?`.
+_Empty._
