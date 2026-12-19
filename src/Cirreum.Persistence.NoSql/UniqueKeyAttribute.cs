@@ -10,11 +10,13 @@ using System;
 /// <remarks>
 /// Constructor accepting the <paramref name="keyName"/> for a given property.
 /// </remarks>
-/// <param name="keyName"></param>
-/// <param name="propertyPath">The property path to match for the constraint</param>
-/// <remarks>If the propertyPath is null the name of the property this is defined will be used.</remarks>
+/// <param name="keyName">The name that groups properties into a single unique key.</param>
+/// <param name="propertyPath">
+/// The stored path of the property, or <see langword="null"/> to derive it from the property
+/// this attribute is placed on.
+/// </param>
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true, Inherited = true)]
-public sealed class UniqueKeyAttribute(string keyName, string propertyPath) : Attribute {
+public sealed class UniqueKeyAttribute(string keyName, string? propertyPath) : Attribute {
 
 	/// <summary>
 	/// Gets the key name that represents the unique key.
@@ -23,7 +25,8 @@ public sealed class UniqueKeyAttribute(string keyName, string propertyPath) : At
 	public string KeyName { get; } = keyName ?? "onlyUniqueKey";
 
 	/// <summary>
-	/// The property path to use for the key
+	/// Gets or sets the stored path of the property, or <see langword="null"/> to derive it from
+	/// the property this attribute is placed on.
 	/// </summary>
-	public string PropertyPath { get; set; } = propertyPath;
+	public string? PropertyPath { get; set; } = propertyPath;
 }

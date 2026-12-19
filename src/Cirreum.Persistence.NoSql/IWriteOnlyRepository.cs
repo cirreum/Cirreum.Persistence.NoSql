@@ -17,6 +17,11 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// <param name="value">The entity value to create.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <returns>A <see cref="ValueTask{TEntity}"/> representing the <see cref="IEntity"/> implementation class instance as a <typeparamref name="TEntity"/>.</returns>
+	/// <remarks>
+	/// When the partition key differs from the <see cref="IEntity.Id"/>, a provider can change the
+	/// <see cref="IEntity.Id"/> of <paramref name="value"/> to include the partition key. Read the
+	/// identifier after the entity is created.
+	/// </remarks>
 	ValueTask<TEntity> CreateAsync(
 		TEntity value,
 		CancellationToken cancellationToken = default);
@@ -48,11 +53,11 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// </summary>
 	/// <param name="value">The entity value to update.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
-	/// <param name="ignoreEtag">When TEntity implements IItemWithEtag the etag will be verified on all updates. Setting this flag to true indicates that the etag should be ignored.</param>
+	/// <param name="ignoreEtag">When <typeparamref name="TEntity"/> implements <see cref="IEtagEntity"/>, the etag is verified on every update. Set to <see langword="true"/> to skip that check.</param>
 	/// <returns>A <see cref="ValueTask{TEntity}"/> representing the <see cref="IEntity"/> implementation class instance as a <typeparamref name="TEntity"/>.</returns>
 	ValueTask<TEntity> UpdateAsync(
 		TEntity value,
-		bool ignoreEtag = false,
+		bool ignoreEtag,
 		CancellationToken cancellationToken = default);
 
 	/// <summary>
@@ -60,7 +65,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// </summary>
 	/// <param name="values">The entity values to update.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
-	/// <param name="ignoreEtag">When TEntity implements IItemWithEtag the etag will be verified on all updates. Setting this flag to true indicates that the etag should be ignored.</param>
+	/// <param name="ignoreEtag">When <typeparamref name="TEntity"/> implements <see cref="IEtagEntity"/>, the etag is verified on every update. Set to <see langword="true"/> to skip that check.</param>
 	/// <returns>A collection of updated entity instances.</returns>
 	ValueTask<IEnumerable<TEntity>> UpdateAsync(
 		IEnumerable<TEntity> values,
@@ -72,7 +77,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// </summary>
 	/// <param name="id">The string identifier of the entity to update.</param>
 	/// <param name="operations">An action that defines the specific update operations to perform.</param>
-	/// <param name="concurrencyToken">Optional concurrency token to ensure the entity hasn't been modified since it was last retrieved. This requires TEntity to implement the IItemWithEtag interface.</param>
+	/// <param name="concurrencyToken">Optional concurrency token to ensure the entity hasn't been modified since it was last retrieved. This requires <typeparamref name="TEntity"/> to implement <see cref="IEtagEntity"/>.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <returns>A <see cref="ValueTask"/> representing the asynchronous operation.</returns>
 	ValueTask UpdatePartialAsync(
@@ -112,6 +117,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// <param name="value">The entity to delete.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <returns>A <see cref="ValueTask"/> representing the asynchronous delete operation.</returns>
+	/// <exception cref="InvalidOperationException">Thrown when the entity type does not implement <see cref="IDeletableEntity"/>. To remove such an entity, use the overload that accepts <c>softDelete</c> and pass <see langword="false"/>.</exception>
 	ValueTask DeleteAsync(
 		TEntity value,
 		CancellationToken cancellationToken = default);
@@ -122,6 +128,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// <param name="id">The string identifier.</param>
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <returns>A <see cref="ValueTask"/> representing the asynchronous delete operation.</returns>
+	/// <exception cref="InvalidOperationException">Thrown when the entity type does not implement <see cref="IDeletableEntity"/>. To remove such an entity, use the overload that accepts <c>softDelete</c> and pass <see langword="false"/>.</exception>
 	ValueTask DeleteAsync(
 		string id,
 		CancellationToken cancellationToken = default);
@@ -133,6 +140,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <param name="softDelete">When <see langword="true"/> and <typeparamref name="TEntity"/> implements <see cref="IDeletableEntity"/>, performs a soft delete instead of a hard delete.</param>
 	/// <returns>A <see cref="ValueTask{TEntity}"/> representing the deleted entity.</returns>
+	/// <exception cref="InvalidOperationException">Thrown when <paramref name="softDelete"/> is <see langword="true"/> and the entity type does not implement <see cref="IDeletableEntity"/>.</exception>
 	ValueTask<TEntity> DeleteAsync(
 		TEntity value,
 		CancellationToken cancellationToken,
@@ -145,6 +153,7 @@ public interface IWriteOnlyRepository<TEntity> where TEntity : IEntity {
 	/// <param name="cancellationToken">The cancellation token to use when making asynchronous operations.</param>
 	/// <param name="softDelete">When <see langword="true"/> and <typeparamref name="TEntity"/> implements <see cref="IDeletableEntity"/>, performs a soft delete instead of a hard delete.</param>
 	/// <returns>A <see cref="ValueTask{TEntity}"/> representing the deleted entity.</returns>
+	/// <exception cref="InvalidOperationException">Thrown when <paramref name="softDelete"/> is <see langword="true"/> and the entity type does not implement <see cref="IDeletableEntity"/>.</exception>
 	ValueTask<TEntity> DeleteAsync(
 		string id,
 		CancellationToken cancellationToken,

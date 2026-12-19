@@ -12,6 +12,28 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-19
+
+### Fixed
+
+- `UpdateAsync(entity)` compiles. Without a second argument the call matched two overloads
+  equally well (CS0121), so a cancellation token or an `ignoreEtag` value was needed to choose
+  one. `ignoreEtag` is now required on the overload that has it, and `UpdateAsync(entity)`
+  verifies the etag. Every call that compiled before still does.
+- `TimeToLive` returns `Timeout.InfiniteTimeSpan` for an entity that never expires. It returned
+  minus one second, so a value that was set did not compare equal when read back. The stored
+  value is still `-1`, and minus one second is still accepted when setting.
+- `UniqueKeyAttribute` declares `propertyPath` and `PropertyPath` as nullable. `null` was
+  documented to derive the path from the property, but passing it gave a compiler warning.
+- Documentation:
+  - `ModifiedOn` and `TimeToLive` are not stored and cannot be used in a query. Use
+    `ModifiedOnRaw` to query by modification time.
+  - `DeleteAsync` and `DeleteAsBatchAsync` state that a soft delete throws
+    `InvalidOperationException` when the entity does not implement `IDeletableEntity`.
+  - `CreateAsync` states that a provider can change the entity's id to include the partition key.
+  - `IPatchOperationBuilder<TEntity>` states the limit of ten operations, eight for an
+    `IAuditableEntity`.
+  - References to `IItemWithEtag`, which does not exist, now name `IEtagEntity`.
 ## [1.1.0] - 2026-12-03
 
 ### Added

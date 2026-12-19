@@ -9,12 +9,12 @@ using System;
 /// <remarks>
 /// Constructor accepting the <paramref name="name"/> of the container.
 /// </remarks>
-/// <param name="name"></param>
+/// <param name="name">The name of the container.</param>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
 public sealed class ContainerAttribute(string name) : Attribute {
 
 	/// <summary>
-	/// Gets the path of the parition key.
+	/// Gets the name of the container.
 	/// </summary>
 	public string Name { get; } = name ?? throw new ArgumentNullException(nameof(name), "A name is required.");
 }

@@ -4,8 +4,14 @@ using System;
 using System.Linq.Expressions;
 
 /// <summary>
-/// Allows a collection of PatchOperation's to be built./>
+/// Builds the operations of a partial update.
 /// </summary>
+/// <typeparam name="TEntity">The <see cref="IEntity"/> implementation class type.</typeparam>
+/// <remarks>
+/// Azure Cosmos DB accepts at most ten operations in one partial update. For an
+/// <see cref="IAuditableEntity"/>, setting <see cref="IAuditableEntity.ModifiedBy"/> and
+/// <see cref="IAuditableEntity.ModifiedInTimeZone"/> takes two of them, which leaves eight.
+/// </remarks>
 public interface IPatchOperationBuilder<TEntity> where TEntity : IEntity {
 
 	// ByExpression

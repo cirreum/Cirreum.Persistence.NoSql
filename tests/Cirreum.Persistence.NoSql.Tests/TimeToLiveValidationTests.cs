@@ -14,7 +14,7 @@ public sealed class TimeToLiveValidationTests {
 	public void TimeToLive_WhenInfinite_NeverExpires(ITimeToLiveEntity entity) {
 		entity.TimeToLive = Timeout.InfiniteTimeSpan;
 
-		entity.TimeToLive.Should().Be(TimeSpan.FromSeconds(-1));
+		entity.TimeToLive.Should().Be(Timeout.InfiniteTimeSpan);
 	}
 
 	[Theory]
@@ -24,7 +24,7 @@ public sealed class TimeToLiveValidationTests {
 
 		entity.TimeToLive = entity.TimeToLive;
 
-		entity.TimeToLive.Should().Be(TimeSpan.FromSeconds(-1));
+		entity.TimeToLive.Should().Be(Timeout.InfiniteTimeSpan);
 	}
 
 	[Theory]
@@ -60,6 +60,14 @@ public sealed class TimeToLiveValidationTests {
 
 		act.Should().Throw<ArgumentOutOfRangeException>();
 		entity.TimeToLive.Should().Be(TimeSpan.FromMinutes(5));
+	}
+
+	[Theory]
+	[MemberData(nameof(Entities))]
+	public void TimeToLive_WhenMinusOneSecond_ReadsAsInfinite(ITimeToLiveEntity entity) {
+		entity.TimeToLive = TimeSpan.FromSeconds(-1);
+
+		entity.TimeToLive.Should().Be(Timeout.InfiniteTimeSpan);
 	}
 
 }

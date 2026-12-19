@@ -42,7 +42,7 @@ public interface IBatchRepository<in TEntity> where TEntity : IEntity {
 	/// <summary>
 	/// Deletes an <see cref="IEnumerable{TEntity}"/> as a batch.
 	/// </summary>
-	/// <param name="items">The items to create.</param>
+	/// <param name="items">The items to delete.</param>
 	/// <param name="cancellationToken">A token to cancel the async operation.</param>
 	/// <returns>An <see cref="ValueTask"/> that represents the async batch operation.</returns>
 	/// <remarks>
@@ -50,6 +50,7 @@ public interface IBatchRepository<in TEntity> where TEntity : IEntity {
 	/// All items must share the same partition.
 	/// </para>
 	/// </remarks>
+	/// <exception cref="InvalidOperationException">Thrown when the entity type does not implement <see cref="IDeletableEntity"/>. To remove such entities, use the overload that accepts <c>softDelete</c> and pass <see langword="false"/>.</exception>
 	ValueTask DeleteAsBatchAsync(
 		IEnumerable<TEntity> items,
 		CancellationToken cancellationToken = default);
@@ -57,7 +58,7 @@ public interface IBatchRepository<in TEntity> where TEntity : IEntity {
 	/// <summary>
 	/// Deletes an <see cref="IEnumerable{TEntity}"/> as a batch.
 	/// </summary>
-	/// <param name="items">The items to create.</param>
+	/// <param name="items">The items to delete.</param>
 	/// <param name="cancellationToken">A token to cancel the async operation.</param>
 	/// <param name="softDelete">When <see langword="true"/> and the <paramref name="items"/> implement <see cref="IDeletableEntity"/>, performs a soft-delete.</param>
 	/// <returns>An <see cref="ValueTask"/> that represents the async batch operation.</returns>
@@ -66,6 +67,7 @@ public interface IBatchRepository<in TEntity> where TEntity : IEntity {
 	/// All items must share the same partition.
 	/// </para>
 	/// </remarks>
+	/// <exception cref="InvalidOperationException">Thrown when <paramref name="softDelete"/> is <see langword="true"/> and the entity type does not implement <see cref="IDeletableEntity"/>.</exception>
 	ValueTask DeleteAsBatchAsync(
 		IEnumerable<TEntity> items,
 		CancellationToken cancellationToken,

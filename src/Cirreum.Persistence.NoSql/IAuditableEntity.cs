@@ -25,8 +25,8 @@ public interface IAuditableEntity : IEntity {
 	/// <remarks>
 	/// <para>
 	/// This property stores the IANA format time zone ID of the server environment when the entity 
-	/// was last modified. By default, this is the server's time zone, but it could be explicitly set to 
-	/// the user's time zone if that information is included in the modification command.
+	/// was created. By default, this is the server's time zone, but it could be explicitly set to 
+	/// the user's time zone if that information is included in the creation command.
 	/// When null, the time zone is unknown or wasn't recorded.
 	/// </para>
 	/// <para>
@@ -40,11 +40,11 @@ public interface IAuditableEntity : IEntity {
 	/// </summary>
 	/// <remarks>
 	/// <para>
-	/// Typically this would not be persisted to the provider, but merely
-	/// expose the <see cref="ModifiedOnRaw"/> value as a <see cref="DateTimeOffset"/>.
+	/// This value is not stored. It is computed from <see cref="ModifiedOnRaw"/>, so a query cannot
+	/// refer to it; query <see cref="ModifiedOnRaw"/> instead.
 	/// </para>
 	/// <para>
-	/// Implmentation will usual exclude using <c>[JsonIgnore]</c>.
+	/// An implementation excludes it from the stored document with <c>[JsonIgnore]</c>.
 	/// </para>
 	/// </remarks>
 	DateTimeOffset ModifiedOn { get; }
@@ -70,7 +70,8 @@ public interface IAuditableEntity : IEntity {
 	string ModifiedBy { get; set; }
 
 	/// <summary>
-	/// The raw timestamp from the persistence provider.
+	/// The time the entity was last modified, as stored by the persistence provider in seconds
+	/// since the Unix epoch. Use this value to filter or sort by modification time in a query.
 	/// </summary>
 	long ModifiedOnRaw { get; }
 

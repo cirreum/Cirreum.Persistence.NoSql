@@ -21,7 +21,7 @@ using System;
 public sealed class PartitionKeyPathAttribute(string path) : Attribute {
 
 	/// <summary>
-	/// Gets the path of the parition key.
+	/// Gets the path of the partition key.
 	/// </summary>
 	public string Path { get; } = path ?? throw new ArgumentNullException(nameof(path), "A path is required.");
 }

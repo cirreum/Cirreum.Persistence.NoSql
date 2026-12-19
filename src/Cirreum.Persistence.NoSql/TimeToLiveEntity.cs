@@ -9,9 +9,10 @@ using System.Text.Json.Serialization;
 /// </summary>
 public abstract record TimeToLiveEntity : BaseEntity, ITimeToLiveEntity {
 
+	/// <inheritdoc/>
 	[JsonIgnore]
 	public TimeSpan? TimeToLive {
-		get => this._timeToLive.HasValue ? TimeSpan.FromSeconds(this._timeToLive.Value) : null;
+		get => TimeToLiveSeconds.ToTimeSpan(this._timeToLive);
 		set => this._timeToLive = TimeToLiveSeconds.From(value);
 	}
 

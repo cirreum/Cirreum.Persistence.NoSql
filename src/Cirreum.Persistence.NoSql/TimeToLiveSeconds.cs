@@ -25,4 +25,11 @@ internal static class TimeToLiveSeconds {
 
 	}
 
+	public static TimeSpan? ToTimeSpan(int? seconds) =>
+		seconds switch {
+			null => null,
+			NeverExpire => Timeout.InfiniteTimeSpan,
+			_ => TimeSpan.FromSeconds(seconds.Value)
+		};
+
 }

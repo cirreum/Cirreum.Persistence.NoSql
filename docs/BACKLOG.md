@@ -34,14 +34,21 @@ upgrade, a coordinated multi-repo rollout).
 
 ## Queued
 
-### Say on `ModifiedOn` and `TimeToLive` that they are not stored
+### Make `Etag` settable
 
-**SemVer:** Patch
-**Trigger:** The next release of this package.
-**Noted:** 2026-12-14
+**SemVer:** Major
+**Trigger:** 2.0.0, on the `development/dotnet11` branch.
+**Noted:** 2026-12-19
 
-`Entity.ModifiedOn` and `Entity.TimeToLive` are computed from the stored `_ts` and `ttl`
-values and are marked `[JsonIgnore]`, so a query cannot refer to them. Their XML
-documentation does not say so, and `CreatedOn` beside them is stored and queryable. State on
-each that it is not stored, and on `ModifiedOn` that a query uses `ModifiedOnRaw`. The same
-applies to the `IAuditableEntity` members.
+`IEtagEntity.Etag` has only a getter, and the entity records declare it `init`. A provider that
+does not read the document back after a write has no supported way to store the new etag on the
+entity it returns. Declare it `get; set;` on the interface and on the records.
+
+### Accept query parameters of any type
+
+**SemVer:** Major
+**Trigger:** 2.0.0, on the `development/dotnet11` branch.
+**Noted:** 2026-12-19
+
+`QueryAsync(parameterizedQuery, parameters)` takes string values only, so a query cannot compare
+a number or a boolean, for example `ModifiedOnRaw`. Change the values to `object?`.
